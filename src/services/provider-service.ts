@@ -61,7 +61,7 @@ export async function providerToAiSettings(
   apiKey?: string
 ): Promise<AiSettings> {
   const display = providerToDisplaySettings(profile, config)
-  const resolvedKey = apiKey ?? await loadProviderApiKey(display.credentialId || profile.id).catch(() => '')
+  const resolvedKey = apiKey ?? await loadProviderApiKey(display.credentialId || profile.id)
   return { ...display, apiKey: resolvedKey }
 }
 
@@ -84,12 +84,12 @@ export async function bootstrapV2Settings(
   const migratedProfile = config.providers.find((provider) => provider.id === MIGRATED_PROVIDER_ID)
   if (migratedProfile) {
     const credentialId = migratedProfile.credentialId || migratedProfile.id
-    const existingKey = await loadProviderApiKey(credentialId).catch(() => '')
+    const existingKey = await loadProviderApiKey(credentialId)
     if (!existingKey) {
       if (legacySettings.apiKey) {
         await saveProviderApiKey(credentialId, legacySettings.apiKey)
       } else {
-        await migrateLegacyApiKey(credentialId).catch(() => false)
+        await migrateLegacyApiKey(credentialId)
       }
     }
   }

@@ -1,0 +1,4 @@
+version: "1.0"
+fileignoreconfig:
+- filename: "src/services/provider-service.ts"
+  checksum: 388b77569d4a704814744700a61fbd5e34e31f1adf660d02247ff5a263c19d15
